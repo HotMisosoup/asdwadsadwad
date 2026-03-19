@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>$HUMANSLOP - The Original Slop Was Always Human</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Bangers&family=Press+Start+2P&family=Rubik+Glitch&family=Creepster&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --slop-yellow: #FFE500;
+    --slop-green: #39FF14;
+    --slop-pink: #FF2D95;
+    --slop-orange: #FF6B00;
+    --slop-cyan: #00F0FF;
+    --slop-red: #FF0033;
+    --slop-purple: #B026FF;
+    --bg-dark: #0a0a0a;
+    --bg-sludge: #1a1507;
+  }
+
+  @keyframes rainbow {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translate(0); }
+    10% { transform: translate(-5px, -3px) rotate(-1deg); }
+    20% { transform: translate(3px, 5px) rotate(1deg); }
+    30% { transform: translate(-3px, 2px) rotate(0deg); }
+    40% { transform: translate(5px, -1px) rotate(1deg); }
+    50% { transform: translate(-2px, 3px) rotate(-1deg); }
+    60% { transform: translate(4px, 1px) rotate(0deg); }
+    70% { transform: translate(-4px, -2px) rotate(1deg); }
+    80% { transform: translate(2px, 4px) rotate(-1deg); }
+    90% { transform: translate(-1px, -3px) rotate(0deg); }
+  }
+
+  @keyframes floatGarbage {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+  }
+
+  @keyframes glitchText {
+    0% { text-shadow: 3px 0 var(--slop-cyan), -3px 0 var(--slop-pink); }
+    25% { text-shadow: -3px 0 var(--slop-cyan), 3px 0 var(--slop-pink); }
+    50% { text-shadow: 3px 3px var(--slop-green), -3px -3px var(--slop-red); }
+    75% { text-shadow: -2px 2px var(--slop-cyan), 2px -2px var(--slop-orange); }
+    100% { text-shadow: 3px 0 var(--slop-cyan), -3px 0 var(--slop-pink); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  @keyframes slideInLeft {
+    from { transform: translateX(-100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  @keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  @keyframes fadeInUp {
+    from { transform: translateY(60px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes borderDance {
+    0% { border-color: var(--slop-yellow); }
+    16% { border-color: var(--slop-green); }
+    33% { border-color: var(--slop-pink); }
+    50% { border-color: var(--slop-cyan); }
+    66% { border-color: var(--slop-orange); }
+    83% { border-color: var(--slop-purple); }
+    100% { border-color: var(--slop-yellow); }
+  }
+
+  @keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-dark);
+    color: #fff;
+    font-family: 'Permanent Marker', cursive;
+    overflow-x: hidden;
+  }
+
+  /* FLOATING GARBAGE */
+  .garbage-layer {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .garbage-item {
+    position: absolute;
+    font-size: 2rem;
+    animation: floatGarbage linear infinite;
+    opacity: 0.6;
+  }
+
+  /* TICKER */
+  .ticker-bar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    background: var(--slop-yellow);
+    color: #000;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    padding: 6px 0;
+    z-index: 1000;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-content {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+  }
+
+  .ticker-content span {
+    padding: 0 40px;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    padding: 60px 20px 40px;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(255,229,0,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 50%, rgba(255,45,149,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(57,255,20,0.06) 0%, transparent 50%),
+      var(--bg-dark);
+  }
+
+  .hero-badge {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    background: var(--slop-red);
+    color: #fff;
+    padding: 6px 18px;
+    border-radius: 2px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: blink 1.2s infinite;
+  }
+
+  .hero-title {
+    font-family: 'Bungee Shade', cursive;
+    font-size: clamp(3rem, 12vw, 9rem);
+    line-height: 0.95;
+    text-align: center;
+    animation: glitchText 0.3s infinite;
+    background: linear-gradient(135deg, var(--slop-yellow), var(--slop-green), var(--slop-cyan), var(--slop-pink), var(--slop-orange));
+    background-size: 400% 400%;
+    animation: glitchText 0.3s infinite, bgShift 3s ease infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(1.2rem, 3vw, 2.2rem);
+    color: var(--slop-yellow);
+    text-align: center;
+    margin-top: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+
+  .hero-tagline {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(0.9rem, 2vw, 1.3rem);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    margin-top: 16px;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+
+  .hero-emoji-row {
+    font-size: 3rem;
+    margin: 24px 0;
+    animation: shake 0.5s infinite;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 16px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn-slop {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    padding: 16px 32px;
+    border: 3px solid;
+    border-radius: 0;
+    cursor: pointer;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-slop::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.4s;
+  }
+
+  .btn-slop:hover::before { left: 100%; }
+
+  .btn-buy {
+    background: var(--slop-green);
+    color: #000;
+    border-color: var(--slop-green);
+    animation: pulse 1s infinite;
+  }
+
+  .btn-buy:hover {
+    background: #fff;
+    color: #000;
+    transform: scale(1.1);
+    box-shadow: 0 0 40px var(--slop-green);
+  }
+
+  .btn-x {
+    background: transparent;
+    color: var(--slop-cyan);
+    border-color: var(--slop-cyan);
+  }
+
+  .btn-x:hover {
+    background: var(--slop-cyan);
+    color: #000;
+    box-shadow: 0 0 40px var(--slop-cyan);
+  }
+
+  .btn-chart {
+    background: transparent;
+    color: var(--slop-pink);
+    border-color: var(--slop-pink);
+  }
+
+  .btn-chart:hover {
+    background: var(--slop-pink);
+    color: #000;
+    box-shadow: 0 0 40px var(--slop-pink);
+  }
+
+  /* DIVIDER */
+  .slop-divider {
+    width: 100%;
+    padding: 12px 0;
+    background: linear-gradient(90deg, var(--slop-yellow), var(--slop-green), var(--slop-cyan), var(--slop-pink), var(--slop-orange), var(--slop-purple), var(--slop-yellow));
+    background-size: 200% 100%;
+    animation: bgShift 2s linear infinite;
+    text-align: center;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: #000;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .slop-divider .scroll-text {
+    display: inline-block;
+    animation: marquee 15s linear infinite;
+  }
+
+  /* TWEET SECTION */
+  .tweet-section {
+    position: relative;
+    z-index: 1;
+    padding: 80px 20px;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(0,240,255,0.06) 0%, transparent 60%),
+      var(--bg-sludge);
+  }
+
+  .tweet-section h2 {
+    font-family: 'Rubik Glitch', cursive;
+    font-size: clamp(1.8rem, 5vw, 3.5rem);
+    text-align: center;
+    color: var(--slop-cyan);
+    margin-bottom: 12px;
+  }
+
+  .tweet-section .section-sub {
+    font-family: 'Bangers', cursive;
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    letter-spacing: 3px;
+    margin-bottom: 40px;
+  }
+
+  .tweet-embed-container {
+    max-width: 580px;
+    margin: 0 auto 40px;
+    background: #16181c;
+    border: 2px solid #2a2d35;
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    transition: all 0.3s;
+  }
+
+  .tweet-embed-container:hover {
+    border-color: var(--slop-cyan);
+    box-shadow: 0 0 30px rgba(0,240,255,0.15);
+  }
+
+  .tweet-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .tweet-avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #333, #555);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .tweet-user-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tweet-name {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1rem;
+    color: #fff;
+  }
+
+  .tweet-name .verified {
+    color: var(--slop-cyan);
+    margin-left: 4px;
+  }
+
+  .tweet-handle {
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: #71767b;
+  }
+
+  .tweet-x-logo {
+    margin-left: auto;
+    font-size: 1.4rem;
+    color: #fff;
+  }
+
+  .tweet-body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: #e7e9ea;
+    margin-bottom: 16px;
+  }
+
+  .tweet-body .highlight {
+    color: var(--slop-cyan);
+  }
+
+  .tweet-date {
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: #71767b;
+    padding-top: 12px;
+    border-top: 1px solid #2a2d35;
+  }
+
+  .tweet-link {
+    display: block;
+    text-align: center;
+    margin-top: 16px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: var(--slop-cyan);
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: color 0.2s;
+  }
+
+  .tweet-link:hover { color: var(--slop-yellow); }
+
+  /* MANIFESTO */
+  .manifesto-section {
+    position: relative;
+    z-index: 1;
+    padding: 80px 20px;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 50px,
+        rgba(255,229,0,0.02) 50px,
+        rgba(255,229,0,0.02) 51px
+      ),
+      var(--bg-dark);
+  }
+
+  .manifesto-section h2 {
+    font-family: 'Creepster', cursive;
+    font-size: clamp(2rem, 6vw, 4rem);
+    text-align: center;
+    color: var(--slop-pink);
+    margin-bottom: 40px;
+  }
+
+  .manifesto-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .manifesto-card {
+    background: rgba(255,255,255,0.03);
+    border: 2px solid rgba(255,255,255,0.08);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .manifesto-card:hover {
+    border-color: var(--slop-yellow);
+    transform: translateY(-4px) rotate(-0.5deg);
+    box-shadow: 0 10px 40px rgba(255,229,0,0.1);
+  }
+
+  .manifesto-card .card-emoji {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .manifesto-card h3 {
+    font-family: 'Bangers', cursive;
+    font-size: 1.4rem;
+    color: var(--slop-yellow);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+
+  .manifesto-card p {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+  }
+
+  .manifesto-card::after {
+    content: 'SLOP';
+    position: absolute;
+    bottom: -10px; right: -10px;
+    font-family: 'Bungee Shade', cursive;
+    font-size: 4rem;
+    color: rgba(255,255,255,0.02);
+    pointer-events: none;
+  }
+
+  /* INTERACTIVE SLOP ZONE */
+  .slop-zone {
+    position: relative;
+    z-index: 1;
+    padding: 80px 20px;
+    background:
+      radial-gradient(ellipse at 30% 70%, rgba(255,107,0,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 30%, rgba(176,38,255,0.06) 0%, transparent 50%),
+      #0d0d0d;
+  }
+
+  .slop-zone h2 {
+    font-family: 'Bungee Shade', cursive;
+    font-size: clamp(1.5rem, 4vw, 2.8rem);
+    text-align: center;
+    color: var(--slop-orange);
+    margin-bottom: 12px;
+  }
+
+  .slop-zone .zone-sub {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .slop-playground {
+    max-width: 800px;
+    margin: 0 auto;
+    min-height: 350px;
+    border: 3px dashed rgba(255,255,255,0.15);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    background: rgba(0,0,0,0.4);
+    cursor: crosshair;
+  }
+
+  .slop-playground .playground-hint {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.2);
+    text-align: center;
+    line-height: 2;
+    pointer-events: none;
+    transition: opacity 0.5s;
+  }
+
+  .dropped-item {
+    position: absolute;
+    font-size: 2rem;
+    cursor: grab;
+    user-select: none;
+    transition: transform 0.1s;
+    filter: drop-shadow(0 0 8px rgba(255,255,255,0.3));
+  }
+
+  .dropped-item:hover {
+    transform: scale(1.3);
+    filter: drop-shadow(0 0 16px var(--slop-yellow));
+  }
+
+  .slop-counter {
+    text-align: center;
+    margin-top: 20px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    color: var(--slop-green);
+  }
+
+  /* COMMUNITY CTA */
+  .community {
+    position: relative;
+    z-index: 1;
+    padding: 100px 20px;
+    text-align: center;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(255,45,149,0.1) 0%, transparent 60%),
+      var(--bg-dark);
+  }
+
+  .community h2 {
+    font-family: 'Creepster', cursive;
+    font-size: clamp(2rem, 6vw, 4rem);
+    color: var(--slop-yellow);
+    margin-bottom: 12px;
+  }
+
+  .community p {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.5);
+    max-width: 500px;
+    margin: 0 auto 30px;
+    line-height: 1.6;
+  }
+
+  .community .big-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 13px;
+    padding: 20px 44px;
+    background: #fff;
+    color: #000;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    transition: all 0.2s;
+  }
+
+  .community .big-btn:hover {
+    background: var(--slop-yellow);
+    transform: scale(1.05);
+    box-shadow: 0 0 60px rgba(255,229,0,0.3);
+  }
+
+  .community .big-btn svg {
+    width: 20px; height: 20px;
+  }
+
+  /* FOOTER */
+  .footer {
+    position: relative;
+    z-index: 1;
+    padding: 30px 20px;
+    text-align: center;
+    background: #000;
+    border-top: 2px solid rgba(255,255,255,0.05);
+  }
+
+  .footer p {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    color: rgba(255,255,255,0.25);
+    line-height: 2.2;
+  }
+
+  .footer .slop-ascii {
+    font-family: monospace;
+    font-size: 10px;
+    color: rgba(255,229,0,0.15);
+    margin-bottom: 12px;
+    white-space: pre;
+    line-height: 1.2;
+  }
+
+  /* SCROLL ANIMATIONS */
+  .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .cta-row { flex-direction: column; align-items: center; }
+    .btn-slop { width: 100%; max-width: 300px; text-align: center; }
+    .manifesto-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Easter egg: Konami code overlay */
+  .konami-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  .konami-overlay.active {
+    display: flex;
+  }
+
+  .konami-overlay h1 {
+    font-family: 'Bungee Shade', cursive;
+    font-size: 4rem;
+    animation: rainbow 2s linear infinite;
+    color: var(--slop-yellow);
+    text-align: center;
+  }
+
+  .konami-overlay p {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: #fff;
+    margin-top: 20px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING GARBAGE -->
+<div class="garbage-layer" id="garbageLayer"></div>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-content">
+    <span>🚽 $HUMANSLOP 🚽</span>
+    <span>THE ORIGINAL SLOP WAS ALWAYS HUMAN</span>
+    <span>🍝 AI DIDN'T INVENT SLOP — WE DID 🍝</span>
+    <span>🚲 TOILETS + BICYCLES + SPAGHETTI = CIVILIZATION 🚲</span>
+    <span>🔥 ELON KNOWS 🔥</span>
+    <span>🧠 BRAINROT IS A FEATURE NOT A BUG 🧠</span>
+    <span>🚽 $HUMANSLOP 🚽</span>
+    <span>THE ORIGINAL SLOP WAS ALWAYS HUMAN</span>
+    <span>🍝 AI DIDN'T INVENT SLOP — WE DID 🍝</span>
+    <span>🚲 TOILETS + BICYCLES + SPAGHETTI = CIVILIZATION 🚲</span>
+    <span>🔥 ELON KNOWS 🔥</span>
+    <span>🧠 BRAINROT IS A FEATURE NOT A BUG 🧠</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">⚠️ EXTREMELY SLOPPY ⚠️</div>
+  <h1 class="hero-title">HUMAN<br>SLOP</h1>
+  <p class="hero-sub">$HUMANSLOP — The Memecoin</p>
+  <p class="hero-tagline">Before AI slop, there was human slop. Toilets in fields. Spaghetti on generators. Coca-Cola cans reaching for the void. We were the original slop all along.</p>
+  <div class="hero-emoji-row">🚽🍝🚲🥤🏕️💻🔧🎪</div>
+  <div class="cta-row">
+    <a href="https://www.pump.fun" target="_blank" class="btn-slop btn-buy">Buy $HUMANSLOP</a>
+    <a href="https://x.com/i/communities/2034573126722355231/" target="_blank" class="btn-slop btn-x">𝕏 Community</a>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="slop-divider">
+  <div class="scroll-text">
+    SLOP SLOP SLOP SLOP SLOP SLOP SLOP SLOP SLOP SLOP SLOP SLOP SLOP SLOP SLOP SLOP SLOP SLOP SLOP SLOP SLOP SLOP SLOP SLOP
+  </div>
+</div>
+
+<!-- ELON TWEET SECTION -->
+<section class="tweet-section">
+  <h2 class="reveal">ELON SAID IT FIRST</h2>
+  <p class="section-sub reveal">The tweet that launched a thousand toilets</p>
+
+  <div class="tweet-embed-wrapper reveal" style="max-width:580px;margin:0 auto;">
+    <blockquote class="twitter-tweet" data-theme="dark" data-width="550">
+      <a href="https://x.com/elonmusk/status/2034570694646980702"></a>
+    </blockquote>
+  </div>
+  <a href="https://x.com/elonmusk/status/2034570694646980702" target="_blank" class="tweet-link" style="margin-top:24px;">[ VIEW ORIGINAL TWEET ON 𝕏 ]</a>
+  <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</section>
+
+<!-- DIVIDER -->
+<div class="slop-divider">
+  <div class="scroll-text">
+    🚽 HUMAN SLOP ERA 🍝 HUMAN SLOP ERA 🚲 HUMAN SLOP ERA 🥤 HUMAN SLOP ERA 🚽 HUMAN SLOP ERA 🍝 HUMAN SLOP ERA 🚲 HUMAN SLOP ERA 🥤 HUMAN SLOP ERA
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<section class="manifesto-section">
+  <h2 class="reveal">The Slop Manifesto</h2>
+
+  <div class="manifesto-grid">
+    <div class="manifesto-card reveal">
+      <span class="card-emoji">🚽</span>
+      <h3>Toilet in a Field</h3>
+      <p>Before AI could generate a toilet in a meadow, humans physically placed toilets in meadows. We are the OG slopmakers. We walked so AI could run (badly).</p>
+    </div>
+    <div class="manifesto-card reveal">
+      <span class="card-emoji">🍝</span>
+      <h3>Spaghetti on Everything</h3>
+      <p>Spaghetti on generators. Spaghetti on car seats. Spaghetti where spaghetti has no business being. This is the human condition. This is slop.</p>
+    </div>
+    <div class="manifesto-card reveal">
+      <span class="card-emoji">🧠</span>
+      <h3>Brainrot Was Always Human</h3>
+      <p>AI didn't invent brainrot. We had chain emails. We had rage comics. We had Hampster Dance. The brainrot was always organic, free-range, human-made.</p>
+    </div>
+    <div class="manifesto-card reveal">
+      <span class="card-emoji">🎪</span>
+      <h3>The Slop Economy</h3>
+      <p>Every bad take, every blurry photo of food, every unsolicited LinkedIn motivational post — that's the slop economy. $HUMANSLOP just puts a ticker on it.</p>
+    </div>
+    <div class="manifesto-card reveal">
+      <span class="card-emoji">📱</span>
+      <h3>The Era of Human Slop</h3>
+      <p>Elon called it. We're entering a new era where we recognize: the slop was never artificial. It was always authentically, beautifully, disgustingly HUMAN.</p>
+    </div>
+    <div class="manifesto-card reveal">
+      <span class="card-emoji">🪙</span>
+      <h3>$HUMANSLOP Token</h3>
+      <p>Every great movement needs a currency. This is ours. Not financial advice. Actually, nothing about this is advice of any kind. It's just slop.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE SLOP ZONE -->
+<section class="slop-zone">
+  <h2 class="reveal">Slop Playground</h2>
+  <p class="zone-sub reveal">Click to generate your own human slop. It's what we were born to do.</p>
+
+  <div class="slop-playground" id="playground">
+    <div class="playground-hint" id="playgroundHint">
+      CLICK ANYWHERE<br>TO GENERATE SLOP<br><br>🚽 🍝 🚲 🥤
+    </div>
+  </div>
+
+  <div class="slop-counter">
+    SLOP GENERATED: <span id="slopCount">0</span> items
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="community" id="buy">
+  <h2 class="reveal">Join the Slop Army</h2>
+  <p class="reveal">The slop doesn't stop. It never stopped. It was always there, lurking in your group chats, your blurry photos, your unhinged takes. Embrace it.</p>
+  <div class="cta-row reveal" style="justify-content:center;">
+    <a href="https://www.pump.fun" target="_blank" class="big-btn" style="background:var(--slop-green);color:#000;">
+      🪙 BUY ON PUMP.FUN
+    </a>
+    <a href="https://x.com/i/communities/2034573126722355231/" target="_blank" class="big-btn">
+      <svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px;"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      JOIN 𝕏 COMMUNITY
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="slop-ascii">
+  ╔═══════════════════════════════════════╗
+  ║   $HUMANSLOP - THE ORIGINAL SLOP     ║
+  ║   🚽 Made by Humans, For Humans 🚽   ║
+  ╚═══════════════════════════════════════╝
+  </div>
+  <p>
+    $HUMANSLOP IS A MEME TOKEN WITH NO INTRINSIC VALUE OR EXPECTATION OF FINANCIAL RETURN.<br>
+    NOT FINANCIAL ADVICE. WE ARE LITERALLY JUST SLOP.<br><br>
+    © 2026 HUMANSLOP — THE SLOP IS ETERNAL
+  </p>
+</footer>
+
+<!-- KONAMI OVERLAY -->
+<div class="konami-overlay" id="konamiOverlay">
+  <h1>🚽 ULTIMATE SLOP MODE 🚽</h1>
+  <p onclick="document.getElementById('konamiOverlay').classList.remove('active')">[ CLICK TO CLOSE ]</p>
+</div>
+
+<script>
+  // FLOATING GARBAGE
+  const garbageItems = ['🚽','🍝','🚲','🥤','🏕️','📱','🔧','🎪','💻','🧹','🪣','🧻','🥫','📺','🛒','🧸','🪠','🍕','🎰','🗑️','🧲','⚡','🔌','🪑','🛗'];
+  const garbageLayer = document.getElementById('garbageLayer');
+
+  function spawnGarbage() {
+    const item = document.createElement('div');
+    item.className = 'garbage-item';
+    item.textContent = garbageItems[Math.floor(Math.random() * garbageItems.length)];
+    item.style.left = Math.random() * 100 + '%';
+    item.style.fontSize = (1.5 + Math.random() * 2) + 'rem';
+    item.style.animationDuration = (8 + Math.random() * 15) + 's';
+    item.style.animationDelay = Math.random() * 2 + 's';
+    item.style.opacity = 0.15 + Math.random() * 0.35;
+    garbageLayer.appendChild(item);
+    setTimeout(() => item.remove(), 25000);
+  }
+
+  setInterval(spawnGarbage, 600);
+  for (let i = 0; i < 15; i++) setTimeout(spawnGarbage, i * 200);
+
+  // PLAYGROUND
+  const playground = document.getElementById('playground');
+  const hint = document.getElementById('playgroundHint');
+  const slopCountEl = document.getElementById('slopCount');
+  let slopCount = 0;
+  const slopEmojis = ['🚽','🍝','🚲','🥤','🏕️','📱','🔧','🎪','💻','🧹','🪣','🧻','🥫','📺','🛒','🧸','🪠','🍕','🎰','🗑️','🪑','🛗','🧲','⚡','🔌','🎺','🪗','🛞','🧯','🪤'];
+
+  playground.addEventListener('click', (e) => {
+    if (e.target !== playground && !e.target.classList.contains('playground-hint')) return;
+    const rect = playground.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    hint.style.opacity = '0';
+
+    for (let i = 0; i < 3; i++) {
+      const item = document.createElement('div');
+      item.className = 'dropped-item';
+      item.textContent = slopEmojis[Math.floor(Math.random() * slopEmojis.length)];
+      item.style.left = (x + (Math.random() - 0.5) * 80) + 'px';
+      item.style.top = (y + (Math.random() - 0.5) * 80) + 'px';
+      item.style.fontSize = (1.5 + Math.random() * 2) + 'rem';
+      item.style.transform = `rotate(${Math.random() * 360}deg)`;
+      playground.appendChild(item);
+      slopCount++;
+    }
+
+    slopCountEl.textContent = slopCount;
+
+    if (slopCount > 50) {
+      slopCountEl.style.color = 'var(--slop-yellow)';
+    }
+    if (slopCount > 100) {
+      slopCountEl.style.color = 'var(--slop-pink)';
+      slopCountEl.style.animation = 'shake 0.3s infinite';
+    }
+  });
+
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // KONAMI CODE
+  const konamiCode = [38,38,40,40,37,39,37,39,66,65];
+  let konamiIndex = 0;
+  document.addEventListener('keydown', (e) => {
+    if (e.keyCode === konamiCode[konamiIndex]) {
+      konamiIndex++;
+      if (konamiIndex === konamiCode.length) {
+        document.getElementById('konamiOverlay').classList.add('active');
+        document.body.style.animation = 'rainbow 1s linear infinite';
+        konamiIndex = 0;
+      }
+    } else {
+      konamiIndex = 0;
+    }
+  });
+
+  // RANDOM TITLE GLITCH
+  const titles = ['$HUMANSLOP', '🚽SLOP🚽', '$H.U.M.A.N.S.L.O.P', 'THE SLOP IS REAL', '$HUMANSLOP'];
+  let titleIdx = 0;
+  setInterval(() => {
+    document.title = titles[titleIdx % titles.length];
+    titleIdx++;
+  }, 3000);
+
+  // CYCLING EMOJI CURSOR
+  const cursorEmojis = ['🚽','🍝','🚲','🥤','🏕️','📱','🔧','🎪','💻','🧹','🪣','🧻','🥫','📺','🛒','🧸','🪠','🍕','🎰','🗑️','🧲','⚡','🔌','🪑','🛗'];
+  let cursorIdx = 0;
+  function cycleCursor() {
+    const emoji = cursorEmojis[cursorIdx % cursorEmojis.length];
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text y='24' font-size='24'>${emoji}</text></svg>`;
+    document.body.style.cursor = `url("data:image/svg+xml,${encodeURIComponent(svg)}") 16 16, auto`;
+    cursorIdx++;
+  }
+  cycleCursor();
+  setInterval(cycleCursor, 250);
+</script>
+
+</body>
+</html>
